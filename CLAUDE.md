@@ -18,5 +18,8 @@ Native System V message queues for Node.js (N-API addon, `node-addon-api`), publ
 - `prebuild.yml` (reusable, also run on PRs by `verify.yml` with a `package` check that installs the packed tarball with `--ignore-scripts`) builds the four prebuilds in a matrix and uploads them as artifacts (Linux files are `*.glibc.node`, `--tag-libc`; musl compiles); the release job downloads them into `prebuilds/` before semantic-release publishes. A local `npm pack` only contains your own platform.
 - Not every merge releases: only unreleased `feat`/`fix` (or breaking) commits.
 
+## Conventions
+- **DRY:** reuse or extend an existing helper, component or pattern of this repo before writing a new block; extract a shared one rather than copying a block a second time; when deduplicating a delicate path, write tests that pin its current behaviour first. Every behaviour change ships with tests that would fail without it.
+
 ## Open work
 Mark open work as `TODO(YYYY-MM-DD):` at the code, or in `docs/todo.md`.
